@@ -1,0 +1,27 @@
+name: Copiar web actual
+on:
+  push:
+    paths: ['.github/workflows/copiar-web.yml']
+permissions:
+  contents: write
+jobs:
+  copiar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descargar la web de grupomareo.com
+        run: |
+          rm -rf web tmp && mkdir tmp && cd tmp
+          curl -sI https://grupomareo.com/ | head -20
+          wget --mirror --page-requisites --no-parent -e robots=off -nH \
+            https://grupomareo.com/ https://grupomareo.com/aviso-legal.html \
+            https://grupomareo.com/privacidad.html https://grupomareo.com/cookies.html || true
+          cd .. && mv tmp web
+          find web -type f -exec ls -la {} \; | sort -k9
+      - name: Guardar en el repositorio
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add web
+          git commit -m "Copia de la web actual de grupomareo.com" || echo "sin cambios"
+          git push
