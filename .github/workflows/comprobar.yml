@@ -1,0 +1,20 @@
+name: Comprobar hosting CDmon
+on:
+  push:
+    paths: ['.github/workflows/comprobar.yml']
+jobs:
+  ver:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for h in new beta gestiona; do
+            for p in /mareo/captcha.php /mareo/contacto.php /captcha.php /contacto.php /en/ /; do
+              echo "== https://$h.kapitalhunters.com$p"
+              curl -sk -o /tmp/p -w "%{http_code} %{content_type} %{size_download}\n" "https://$h.kapitalhunters.com$p"
+            done
+          done
+          R="--resolve www.kapitalhunters.com:443:134.0.10.79"
+          for p in /en/contacto.php /en/captcha.php /mareo/contacto.php /index.php /es/; do
+            echo "== IP $p"; curl -sk $R -o /dev/null -w "%{http_code} %{content_type}\n" "https://www.kapitalhunters.com$p"
+          done
+          curl -sk $R https://www.kapitalhunters.com/en/ | grep -o 'action="[^"]*"\|data-api="[^"]*"\|captcha[a-z/._-]*' | sort -u
