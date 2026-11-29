@@ -1,0 +1,86 @@
+(function () {
+  // Si falta alguna foto, se oculta el icono de imagen rota y queda el fondo de color
+  document.querySelectorAll('img:not(.captcha__img)').forEach(function (img) {
+    function hide() { img.style.visibility = 'hidden'; }
+    if (img.complete && img.naturalWidth === 0) hide();
+    img.addEventListener('error', hide);
+  });
+
+  var form = document.getElementById('contact-form');
+  if (!form) return;
+
+  var status = document.getElementById('form-status');
+  var button = form.querySelector('button[type="submit"]');
+
+  function setStatus(text, type) {
+    status.textContent = text;
+    status.className = 'form__status' + (type ? ' is-' + type : '');
+  }
+
+  // Captcha: pide al servidor una imagen nueva de letras
+  var captchaImg = document.getElementById('captcha-img');
+  var captchaInput = document.getElementById('f-captcha');
+  var captchaToken = document.getElementById('f-captcha-token');
+  function loadCaptcha() {
+    captchaInput.value = '';
+    fetch((form.getAttribute('data-api') || '') + 'captcha.php', { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { captchaImg.src = j.imagen; captchaToken.value = j.token; })
+      .catch(function () { setStatus('No se ha podido cargar la imagen de verificación. Recarga la página.', 'error'); });
+  }
+  document.getElementById('captcha-new').addEventListener('click', loadCaptcha);
+  loadCaptcha();
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+
+    // Validación en el navegador
+    var invalid = null;
+    form.querySelectorAll('input, textarea, select').forEach(function (el) {
+      if (el.name === 'web') return;
+      var ok = el.checkValidity();
+      el.setAttribute('aria-invalid', ok ? 'false' : 'true');
+      if (!ok && !invalid) invalid = el;
+    });
+    if (invalid) {
+      setStatus(invalid.type === 'checkbox'
+        ? 'Debes aceptar la política de privacidad.'
+        : invalid.name === 'venue'
+          ? 'Elige sobre qué venue nos escribes.'
+          : invalid.name === 'captcha'
+          ? 'Escribe las letras de la imagen.'
+          : 'Revisa los campos marcados.', 'error');
+      invalid.focus();
+      return;
+    }
+
+    var data = new FormData(form);
+
+    button.disabled = true;
+    setStatus('Enviando…');
+
+    fetch(form.action, {
+      method: 'POST',
+      body: data,
+      headers: { 'Accept': 'application/json' }
+    })
+      .then(function (res) {
+        return res.json().catch(function () { return { ok: false }; });
+      })
+      .then(function (json) {
+        if (json.ok) {
+          form.reset();
+          setStatus('¡Gracias! Hemos recibido tu mensaje y te responderemos pronto.', 'ok');
+        } else {
+          setStatus(json.error || 'No se ha podido enviar. Inténtalo de nuevo más tarde.', 'error');
+        }
+      })
+      .catch(function () {
+        setStatus('No se ha podido enviar. Inténtalo de nuevo más tarde.', 'error');
+      })
+      .finally(function () {
+        button.disabled = false;
+        loadCaptcha();
+      });
+  });
+})();
