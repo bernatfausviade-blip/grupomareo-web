@@ -345,3 +345,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 /* Información básica de protección de datos bajo el formulario */
 .form__legal { grid-column: 1 / -1; margin: -4px 0 0; font-size: 13px; line-height: 1.5; color: var(--text-dark-2); }
 .form__legal a { text-decoration: underline; }
+
+/* Formulario fuera de servicio temporalmente */
+.form__campos[disabled] input,.form__campos[disabled] select,.form__campos[disabled] textarea,.form__campos[disabled] button,.form__campos[disabled] label,.form__campos[disabled] .form__legal{opacity:.45;cursor:not-allowed}

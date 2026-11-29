@@ -8,6 +8,8 @@
 
   var form = document.getElementById('contact-form');
   if (!form) return;
+  // Formulario fuera de servicio temporalmente
+  if (form.hasAttribute('data-fuera-de-servicio')) return;
 
   var status = document.getElementById('form-status');
 
