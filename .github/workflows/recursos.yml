@@ -12,10 +12,10 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           mkdir -p xiringuito/html && cd xiringuito/html
-          wget -q -r -l 2 -A html,htm -R "*.jpg,*.png,*.webp,*.mp4" --reject-regex '(wp-json|feed|xmlrpc|\?)' -U "Mozilla/5.0" -e robots=off -nH https://elxiringuitomadrid.com/ || true
-          wget -q -U "Mozilla/5.0" -O home.html https://elxiringuitomadrid.com/ || true
-          find . -type f | head -100
-          grep -rhoiE 'https?://[^"'"'"' <>]*(covermanager|fourvenues|scennio|reserv|carta|menu)[^"'"'"' <>]*' . | sort -u | head -80
+          for pg in reserva-tu-mesa reserva-pista-volley tardeos trabaja-con-nosotros; do
+            wget -q -U "Mozilla/5.0" -O "$pg.html" "https://www.elxiringuitomadrid.com/$pg/" || echo "falla $pg"
+          done
+          ls -la
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
