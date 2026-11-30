@@ -1,0 +1,23 @@
+name: Recursos web Xiringuito
+on:
+  push:
+    branches: [recursos-xiringuito]
+    paths: ['.github/workflows/recursos.yml']
+permissions:
+  contents: write
+jobs:
+  bajar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p xiringuito && cd xiringuito
+          B=https://www.elxiringuitomadrid.com/wp-content/uploads
+          for f in 2024/03/logo-xiringuito.png 2024/03/logo-xiringuito-blanco.svg 2024/03/favicon.png 2024/10/Interior-restaurante.jpg 2024/10/XO-1.jpg 2024/10/XO-2.jpg 2024/10/XO-3.jpg 2025/04/Beach-web.jpg 2024/04/XO-EVENTS-WEB.jpg 2024/03/resrva-mesa-slide-1-1.jpg 2025/11/Frase_neon-XO.png 2025/11/tardeo-xo.png 2025/11/Principal-tardeo.jpg 2025/11/1-Tardeo.jpg 2025/11/2-Tardeo-2.jpg 2025/11/3-Tardeo-3.jpg 2025/11/4-Tardeo-4.jpg 2025/11/1-polaroid-xo.png; do
+            curl -fsSL -o "$(basename $f)" "$B/$f" || echo "falla $f"
+          done
+          ls -la
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add xiringuito && git commit -m "Recursos de la web actual de El Xiringuito" && git push origin recursos-xiringuito
