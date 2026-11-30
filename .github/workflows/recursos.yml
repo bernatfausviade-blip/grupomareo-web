@@ -10,17 +10,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: pip install -q yt-dlp
       - run: |
-          mkdir -p xiringuito/video && cd xiringuito/video
-          for r in DT_AIPRCAbV DfSaMoxx83X DfiFZSYsp6w DfpOG4dAykP; do
-            yt-dlp -q --no-warnings -f "best[height<=1280][ext=mp4]/best[ext=mp4]/best" -o "$r.%(ext)s" "https://www.instagram.com/reel/$r/" || echo "falla $r"
-          done
-          ls -la
-          curl -sL -A "Mozilla/5.0" https://www.scennio.com/xiringuito-madrid/events -o ../scennio.html || true
-          ls -la ..
+          mkdir -p xiringuito/html && cd xiringuito/html
+          wget -q -r -l 2 -A html,htm -R "*.jpg,*.png,*.webp,*.mp4" --reject-regex '(wp-json|feed|xmlrpc|\?)' -U "Mozilla/5.0" -e robots=off -nH https://elxiringuitomadrid.com/ || true
+          wget -q -U "Mozilla/5.0" -O home.html https://elxiringuitomadrid.com/ || true
+          find . -type f | head -100
+          grep -rhoiE 'https?://[^"'"'"' <>]*(covermanager|fourvenues|scennio|reserv|carta|menu)[^"'"'"' <>]*' . | sort -u | head -80
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add xiringuito && git commit -m "Vídeos de Instagram y eventos" || echo nada
+          git add xiringuito && git commit -m "HTML web actual" || echo nada
           git push origin recursos-xiringuito
