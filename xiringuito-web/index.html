@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aboreto&family=Montserrat:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="/css/styles.css?v=202612011159">
+<link rel="stylesheet" href="/css/styles.css?v=202612011219">
 </head>
 <body>
 <header class="cab">
@@ -50,8 +50,9 @@
 </div>
 </div>
 <div class="hero-tardeo">
+<picture><source media="(max-width: 860px)" srcset="/img/comedor-movil.jpg"><img class="fondo foto-movil" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="" aria-hidden="true" fetchpriority="high"></picture>
 <video class="fondo" id="video-portada" data-movil="/video/reel-xo.mp4" data-poster-movil="/img/reel-xo-poster.jpg" data-escritorio="/video/reel-noche.mp4" data-poster-escritorio="/img/reel-noche-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
-<script>(function(){var v=document.getElementById("video-portada"),m=window.matchMedia("(max-width: 860px)").matches;v.poster=v.dataset[m?"posterMovil":"posterEscritorio"];v.src=v.dataset[m?"movil":"escritorio"];})();</script>
+<script>(function(){var v=document.getElementById("video-portada"),m=window.matchMedia("(max-width: 860px)").matches;if(m){v.removeAttribute("autoplay");return;}v.poster=v.dataset.posterEscritorio;v.src=v.dataset.escritorio;})();</script>
 <div class="velo" aria-hidden="true"></div>
 <div class="cont">
 <span class="tag tag-b">TARDEO · VIERNES, SÁBADOS Y DOMINGOS</span>
@@ -249,6 +250,6 @@
 <a class="btn btn-rest" href="#reservas">RESERVAR RESTAURANTE</a>
 <a class="btn btn-tardeo" href="#tardeo">RESERVAR TARDEO</a>
 </div>
-<script src="/js/main.js?v=202612011159" defer></script>
+<script src="/js/main.js?v=202612011219" defer></script>
 </body>
 </html>
