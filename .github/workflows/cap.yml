@@ -1,0 +1,14 @@
+name: captura-scennio
+on: push
+permissions: { contents: write }
+jobs:
+  cap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          UA="Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1"
+          google-chrome --headless=new --no-sandbox --hide-scrollbars --user-agent="$UA" --window-size=390,2600 --virtual-time-budget=15000 --screenshot=movil.png "https://www.scennio.com/es/xiringuito-madrid/events"
+          curl -sL -A "$UA" "https://www.scennio.com/es/xiringuito-madrid/events" -o movil.html
+          git config user.name bot && git config user.email bot@users.noreply.github.com
+          git add movil.png movil.html && git commit -m captura && git push
