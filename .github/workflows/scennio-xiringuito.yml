@@ -1,0 +1,61 @@
+name: Agenda tardeos Xiringuito (Scennio)
+
+# Cada día a las 23:00, hora de Madrid. GitHub solo entiende la hora UTC,
+# así que se lanza a las 21:00 y a las 22:00 UTC y solo sigue la ejecución
+# en la que en Madrid son las 23 (cubre el horario de invierno y el de verano).
+on:
+  schedule:
+    - cron: '0 21,22 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: scennio-xiringuito
+  cancel-in-progress: false
+
+jobs:
+  leer:
+    runs-on: ubuntu-latest
+    steps:
+      - name: ¿Son las 23 h en Madrid?
+        id: hora
+        run: |
+          H=$(TZ=Europe/Madrid date +%H)
+          echo "Hora en Madrid: $H"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "$H" = "23" ]; then
+            echo "seguir=si" >> "$GITHUB_OUTPUT"
+          else
+            echo "seguir=no" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.hora.outputs.seguir == 'si'
+
+      - name: Descargar la página de eventos de Scennio
+        if: steps.hora.outputs.seguir == 'si'
+        run: |
+          curl -fsSL --retry 3 --retry-delay 20 -A "Mozilla/5.0 (X11; Linux x86_64)" \
+            -H "Accept-Language: es-ES,es;q=0.9" \
+            https://www.scennio.com/es/xiringuito-madrid/events -o "$RUNNER_TEMP/scennio.html"
+          ls -la "$RUNNER_TEMP/scennio.html"
+
+      - name: Leer la agenda
+        if: steps.hora.outputs.seguir == 'si'
+        run: python3 .github/scripts/scennio_xiringuito.py "$RUNNER_TEMP/scennio.html" data/xiringuito-eventos.json
+
+      - name: Guardar si ha cambiado
+        if: steps.hora.outputs.seguir == 'si'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Solo cuenta como cambio si cambian los eventos, no la fecha de lectura.
+          if git diff --quiet -I '"actualizado"' -- data/xiringuito-eventos.json; then
+            echo "Agenda sin cambios."
+            git checkout -- data/xiringuito-eventos.json
+          else
+            git add data/xiringuito-eventos.json
+            git commit -m "Agenda tardeos Xiringuito: $(TZ=Europe/Madrid date +%F)"
+            git push
+          fi
