@@ -120,6 +120,20 @@
       texto(prox.querySelector('[data-p=etiqueta]'), 'PRÓXIMO TARDEO');
       texto(prox.querySelector('[data-p=nombre]'), p.nombre || p.titulo);
       texto(prox.querySelector('[data-p=cuando]'), (p.dia ? p.dia.charAt(0).toUpperCase() + p.dia.slice(1) : p.fecha) + (horario(p) ? ' · ' + horario(p) : ''));
+      var extra = [];
+      if (p.edad) extra.push('+' + p.edad);
+      if (p.outfit) extra.push(p.outfit);
+      var ex = prox.querySelector('[data-p=extra]');
+      if (ex) texto(ex, extra.join(' · '));
+      var hueco = prox.querySelector('[data-p=cartel]');
+      if (hueco && /^https:\/\/cdn\.scennio\.com\//.test(p.cartel || '')) {
+        hueco.textContent = '';
+        var ci = crear('img');
+        ci.src = p.cartel; ci.alt = 'Cartel de ' + (p.nombre || 'el próximo tardeo'); ci.width = 120; ci.height = 150; ci.decoding = 'async';
+        ci.onload = function () { hueco.hidden = false; prox.classList.add('con-cartel'); };
+        ci.onerror = function () { hueco.hidden = true; prox.classList.remove('con-cartel'); };
+        hueco.appendChild(ci);
+      }
     }
   }
 
