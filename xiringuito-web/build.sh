@@ -33,8 +33,8 @@ cat > "$OUT/config.json" <<'JSON'
 {
   "version": 3,
   "routes": [
-    { "src": "^/(aviso-legal|politica-privacidad)\\.html$", "status": 308, "headers": { "Location": "/$1" } },
-    { "src": "^/(aviso-legal|politica-privacidad)/$", "status": 308, "headers": { "Location": "/$1" } },
+    { "src": "^/(aviso-legal|politica-privacidad|politica-cookies)\\.html$", "status": 308, "headers": { "Location": "/$1" } },
+    { "src": "^/(aviso-legal|politica-privacidad|politica-cookies)/$", "status": 308, "headers": { "Location": "/$1" } },
     { "src": "^/reserva-tu-mesa/?$", "status": 301, "headers": { "Location": "/#reservas" } },
     { "src": "^/tardeos/?$", "status": 301, "headers": { "Location": "/#tardeo" } },
     { "src": "^/reserva-pista-volley/?$", "status": 301, "headers": { "Location": "/#beach" } },
@@ -44,7 +44,7 @@ cat > "$OUT/config.json" <<'JSON'
     { "src": "^/pdf/(.*)$", "headers": { "Cache-Control": "public, max-age=3600" }, "continue": true },
     { "src": "^/(.*)$", "headers": { "X-Content-Type-Options": "nosniff", "Referrer-Policy": "strict-origin-when-cross-origin" }, "continue": true },
     { "handle": "filesystem" },
-    { "src": "^/(aviso-legal|politica-privacidad)$", "dest": "/$1.html" }
+    { "src": "^/(aviso-legal|politica-privacidad|politica-cookies)$", "dest": "/$1.html" }
   ]
 }
 JSON
