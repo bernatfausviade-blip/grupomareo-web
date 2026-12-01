@@ -14,9 +14,9 @@ jobs:
           pip install -q yt-dlp
           sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1 || true
           mkdir -p xiringuito/video && cd xiringuito/video
-          yt-dlp -q --no-warnings -f "best[height<=1280][ext=mp4]/best[ext=mp4]/best" -o "DcqhATFR2MC.%(ext)s" "https://www.instagram.com/reel/DcqhATFR2MC/" || echo "falla"
+          yt-dlp -q --no-warnings -f "best[height<=1280][ext=mp4]/best[ext=mp4]/best" -o "DeO7_kZxcZQ.%(ext)s" "https://www.instagram.com/reel/DeO7_kZxcZQ/" || echo "falla"
           ls -la
-          ffprobe -v error -show_entries stream=codec_name,width,height,duration -of compact DcqhATFR2MC.mp4 || true
+          ffprobe -v error -show_entries stream=codec_name,width,height,duration -of compact DeO7_kZxcZQ.mp4 || true
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
