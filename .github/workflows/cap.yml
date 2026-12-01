@@ -8,16 +8,8 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           : > ga.txt
-          for d in kapitalhunters.com grupomareo.com originalcostarica.com elxiringuitomadrid.com honnasurfhub.com; do
-            echo "== $d" >> ga.txt
-            for ts in 20261125 20261101 20260901 20260101; do
-              u=$(curl -s "https://archive.org/wayback/available?url=$d&timestamp=$ts" | python3 -c 'import sys,json;s=json.load(sys.stdin)["archived_snapshots"].get("closest");print(s["url"] if s else "")')
-              [ -z "$u" ] && continue
-              raw=$(echo "$u" | sed -E 's#/web/([0-9]+)/#/web/\1id_/#')
-              ids=$(curl -sL --max-time 40 "$raw" | grep -oE "G-[A-Z0-9]{8,12}|UA-[0-9]{5,10}-[0-9]+|GTM-[A-Z0-9]{5,8}|site-kit|MonsterInsights|gtag\(" | sort | uniq -c | tr '\n' ' ')
-              echo "$ts -> $u : ${ids:-sin analytics}" >> ga.txt
-            done
-            echo "actual: $(curl -sL --max-time 20 https://$d/ | grep -oE "G-[A-Z0-9]{8,12}|GTM-[A-Z0-9]{5,8}|gtag\(" | sort -u | tr '\n' ' ')" >> ga.txt
+          for u in https://www.elxiringuitomadrid.com/ https://www.kapitalhunters.com/ https://www.originalcostarica.com/ https://www.elxiringuitomadrid.com/politica-cookies; do
+            echo "$u -> $(curl -sL --max-time 20 "$u?nc=$RANDOM" | grep -oE 'cookies\.js[^"]*" data-ga="[^"]*"' | head -1)" >> ga.txt
           done
           cat ga.txt
           git config user.name bot && git config user.email bot@users.noreply.github.com
