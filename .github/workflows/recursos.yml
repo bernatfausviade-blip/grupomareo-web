@@ -11,9 +11,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          curl -sS -L -m 30 -X POST -H "Content-Type: application/json" \
-            --data '{"nombre":"PRUEBA web (Claude)","email":"bernatfausviade@gmail.com","telefono":"635506775","personas":20,"fecha":"2026-12-19","idea":"Envio de prueba del formulario nuevo de elxiringuitomadrid.com. Se puede borrar.","privacidad":true,"enviado":"1/12/2026 (prueba)","ip":"github-actions"}' \
-            "https://script.google.com/macros/s/AKfycbwdSpu4GkFGFzhbIhDM2ezs3rOA33z-CB1g7aXdQWnAIahs8Gc0O3dRS-d1PqXk77Nq/exec"; echo
+          pip install -q yt-dlp
+          sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1 || true
+          mkdir -p xiringuito/video && cd xiringuito/video
+          yt-dlp -q --no-warnings -f "best[height<=1280][ext=mp4]/best[ext=mp4]/best" -o "DgXgj1FIess.%(ext)s" "https://www.instagram.com/reel/DgXgj1FIess/" || echo "falla"
+          ls -la
+          ffprobe -v error -show_entries stream=codec_name,width,height,duration -of compact DgXgj1FIess.mp4 || true
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
