@@ -16,6 +16,9 @@ jobs:
             echo "== $d @cdmon: $(dig +short $d @ns1.cdmon.net | tr '\n' ' ')   @8.8.8.8: $(dig +short $d @8.8.8.8 | tr '\n' ' ')"
           done
           echo "== MX elxiringuitomadrid.com: $(dig +short MX elxiringuitomadrid.com @ns1.cdmon.net)"
+          echo "== CAA: $(dig +short CAA elxiringuitomadrid.com @8.8.8.8)"
+          echo "== AD flag apex: $(dig +dnssec A elxiringuitomadrid.com @8.8.8.8 | grep -E 'flags:' | head -1)"
+          echo "== 1.1.1.1 apex: $(dig +short elxiringuitomadrid.com @1.1.1.1) www: $(dig +short www.elxiringuitomadrid.com @1.1.1.1 | tr '\n' ' ')"
           echo "== MX grupomareo.com: $(dig +short MX grupomareo.com @ns1.cdmon.net)"
           for u in https://elxiringuitomadrid.com/ https://www.elxiringuitomadrid.com/ https://www.elxiringuitomadrid.com/pdf/carta-menu.pdf https://www.elxiringuitomadrid.com/tardeos/; do
             echo "== $u"; curl -sSI -m 20 "$u" | grep -iE "^HTTP|^location|^server" | tr "\r\n" "  "; echo
