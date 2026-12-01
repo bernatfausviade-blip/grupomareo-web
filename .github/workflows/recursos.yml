@@ -11,10 +11,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          mkdir -p xiringuito/html && cd xiringuito/html
-          for pg in reserva-tu-mesa reserva-pista-volley tardeos trabaja-con-nosotros; do
-            wget -q -U "Mozilla/5.0" -O "$pg.html" "https://www.elxiringuitomadrid.com/$pg/" || echo "falla $pg"
+          mkdir -p xiringuito/legal && cd xiringuito/legal
+          for pg in aviso-legal politica-privacidad politica-de-cookies politica-cookies cookies; do
+            wget -q -U "Mozilla/5.0" -O "$pg.html" "https://www.elxiringuitomadrid.com/$pg/" || { echo "no existe $pg"; rm -f "$pg.html"; }
           done
+          wget -q -U "Mozilla/5.0" -O sitemap.xml "https://www.elxiringuitomadrid.com/wp-sitemap.xml" || rm -f sitemap.xml
+          wget -q -U "Mozilla/5.0" -O sitemap-pages.xml "https://www.elxiringuitomadrid.com/wp-sitemap-posts-page-1.xml" || rm -f sitemap-pages.xml
           ls -la
       - run: |
           git config user.name "github-actions[bot]"
