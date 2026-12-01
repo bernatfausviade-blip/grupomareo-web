@@ -1,9 +1,15 @@
-// Recibe el formulario de eventos y grupos de elxiringuitomadrid.com y lo envía por email:
-// desde mareo@grupomareo.com a solicitudes@grupomareo.com (el correo de grupomareo.com está en Google Workspace).
+// Recibe el formulario de eventos y grupos de elxiringuitomadrid.com y lo envía por email
+// desde mareo@grupomareo.com a solicitudes@grupomareo.com.
+// El envío lo hace un Apps Script publicado en la cuenta de Google de mareo@grupomareo.com
+// («Formulario web El Xiringuito»), sin contraseñas en la web. Si algún día se configura
+// SMTP_PASS en Vercel, se usa el SMTP de Google en su lugar.
 // Antispam: código de seguridad, campo trampa, tiempo mínimo y límite de envíos por IP.
 'use strict';
 
 const nodemailer = require('nodemailer');
+
+const APPS_SCRIPT_URL = process.env.APPS_SCRIPT_URL ||
+  'https://script.google.com/macros/s/AKfycbwdSpu4GkFGFzhbIhDM2ezs3rOA33z-CB1g7aXdQWnAIahs8Gc0O3dRS-d1PqXk77Nq/exec';
 const { nonceValido, codigo, marcarUsado } = require('./lib');
 
 const CONFIG = {
@@ -77,7 +83,7 @@ module.exports = async (req, res) => {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(fecha)) return responder(res, 400, false, TXT.fecha);
 
   const clave = process.env.SMTP_PASS;
-  if (!clave) return responder(res, 503, false, TXT.config);
+  if (!clave && !APPS_SCRIPT_URL) return responder(res, 503, false, TXT.config);
 
   const [a, m, d] = fecha.split('-');
   const enviado = new Date().toLocaleString('es-ES', { timeZone: 'Europe/Madrid' });
@@ -92,6 +98,30 @@ module.exports = async (req, res) => {
     '--\nAceptó la política de privacidad: sí\n' +
     'Enviado: ' + enviado + '\n' +
     'IP: ' + ip + '\n';
+
+  if (!clave) {
+    // Envío a través del Apps Script de mareo@grupomareo.com
+    try {
+      const r = await fetch(APPS_SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ nombre, email, telefono, personas, fecha, idea, privacidad: true, enviado, ip }),
+        redirect: 'follow',
+        signal: AbortSignal.timeout(15000)
+      });
+      const j = await r.json().catch(() => ({}));
+      if (!j.ok) {
+        console.error('Apps Script:', r.status, j.error);
+        return responder(res, j.error === 'limite' ? 429 : 500, false, j.error === 'limite' ? TXT.limite : TXT.envio);
+      }
+    } catch (e) {
+      console.error('Apps Script error:', e && e.message);
+      return responder(res, 500, false, TXT.envio);
+    }
+    lista.push(ahora);
+    envios.set(ip, lista);
+    return responder(res, 200, true, TXT.ok);
+  }
 
   const puerto = parseInt(process.env.SMTP_PORT || '465', 10);
   const transporte = nodemailer.createTransport({
