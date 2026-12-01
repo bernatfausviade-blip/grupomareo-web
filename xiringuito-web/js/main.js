@@ -46,7 +46,7 @@
       card.appendChild(crear('span', 'nombre', e.nombre || e.titulo));
       if (horario(e)) card.appendChild(crear('span', 'hora', horario(e)));
       var acc = crear('div', 'acc');
-      ['ENTRADAS ↗', 'MESA ↗'].forEach(function (t) {
+      ['ENTRADAS ↗', 'MESAS VIP ↗'].forEach(function (t) {
         var a = crear('a', 'btn btn-tardeo', t);
         a.href = url; a.target = '_blank'; a.rel = 'noopener';
         a.setAttribute('aria-label', t.replace(' ↗', '') + ' – ' + (e.nombre || '') + ', ' + (e.dia || ''));
