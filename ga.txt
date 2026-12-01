@@ -1,25 +1,4 @@
-== kapitalhunters.com
-20261125 -> http://web.archive.org/web/20230327192927/https://www.kapitalhunters.com/ :       2 G-3QPPQ10JZS       3 gtag( 
-20260901 -> http://web.archive.org/web/20230327192927/https://www.kapitalhunters.com/ :       2 G-3QPPQ10JZS       3 gtag( 
-20260101 -> http://web.archive.org/web/20230327192927/https://www.kapitalhunters.com/ :       2 G-3QPPQ10JZS       3 gtag( 
-actual: 
-== grupomareo.com
-20261125 -> http://web.archive.org/web/20261109091659/http://grupomareo.com/ : sin analytics
-20261101 -> http://web.archive.org/web/20261109091659/http://grupomareo.com/ : sin analytics
-20260901 -> http://web.archive.org/web/20261109091659/http://grupomareo.com/ : sin analytics
-20260101 -> http://web.archive.org/web/20261109091659/http://grupomareo.com/ : sin analytics
-actual: 
-== originalcostarica.com
-20261125 -> http://web.archive.org/web/20221201144702/https://www.originalcostarica.com/ :       2 G-20SS833HGF       2 G-89NRPLDHNE       6 gtag( 
-20261101 -> http://web.archive.org/web/20221201144702/https://www.originalcostarica.com/ :       2 G-20SS833HGF       2 G-89NRPLDHNE       6 gtag( 
-20260901 -> http://web.archive.org/web/20221201144702/https://www.originalcostarica.com/ :       2 G-20SS833HGF       2 G-89NRPLDHNE       6 gtag( 
-20260101 -> http://web.archive.org/web/20221201144702/https://www.originalcostarica.com/ :       2 G-20SS833HGF       2 G-89NRPLDHNE       6 gtag( 
-actual: 
-== elxiringuitomadrid.com
-actual: 
-== honnasurfhub.com
-20261125 -> http://web.archive.org/web/20240826052750/https://www.honnasurfhub.com/ : sin analytics
-20261101 -> http://web.archive.org/web/20240826052750/https://www.honnasurfhub.com/ : sin analytics
-20260901 -> http://web.archive.org/web/20240826052750/https://www.honnasurfhub.com/ : sin analytics
-20260101 -> http://web.archive.org/web/20240826052750/https://www.honnasurfhub.com/ : sin analytics
-actual: G-20SS833HGF gtag( 
+https://www.elxiringuitomadrid.com/ -> 
+https://www.kapitalhunters.com/ -> 
+https://www.originalcostarica.com/ -> 
+https://www.elxiringuitomadrid.com/politica-cookies -> 
