@@ -4,7 +4,7 @@ la agenda en data/xiringuito-eventos.json para la web de El Xiringuito.
 Uso: python3 scennio_xiringuito.py <pagina.html> <salida.json>
 Si no encuentra ningún evento, sale con error y NO sobrescribe el JSON anterior.
 """
-import html, json, re, sys
+import html, json, re, sys, time, urllib.request
 from datetime import datetime
 from urllib.parse import unquote
 from zoneinfo import ZoneInfo
@@ -52,12 +52,51 @@ def leer(pagina):
     return sorted(eventos.values(), key=lambda e: (e["fecha"], e.get("hora", "")))
 
 
+OUTFITS = {
+    "CASUAL": "Casual", "CHIC": "Chic", "CLASSY": "Clásico", "COCKTAIL": "Cóctel", "EDGY": "Atrevido",
+    "ELEGANT": "Elegante", "FORMAL": "Formal", "GLAMOUR": "Glamour", "LAID BACK": "Relajado", "PARTY": "Fiesta",
+    "PREPPY": "Preppy", "SMART CASUAL": "Smart Casual", "SPORTY": "Deportivo", "STREETWEAR": "Streetwear",
+}
+
+
+def detalle(e):
+    """Lee la página del evento: hora de inicio y fin, edad mínima y vestimenta."""
+    try:
+        req = urllib.request.Request(e["url"], headers={"User-Agent": "Mozilla/5.0", "Accept-Language": "es-ES,es;q=0.9"})
+        s = urllib.request.urlopen(req, timeout=25).read().decode("utf-8", "ignore")
+    except Exception as err:  # si falla, el evento se queda con lo que ya tenía
+        print("  sin detalle:", e["url"], err)
+        return
+    for bloque in re.findall(r'<script type="application/ld\+json">(.*?)</script>', s, re.S):
+        try:
+            d = json.loads(bloque)
+        except ValueError:
+            continue
+        if d.get("@type") == "Event":
+            ini, fin = d.get("startDate", ""), d.get("endDate", "")
+            if re.match(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}", ini):
+                e["hora"] = ini[11:16]
+            if re.match(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}", fin):
+                e["hora_fin"] = fin[11:16]
+            if d.get("image") and not e.get("cartel"):
+                e["cartel"] = d["image"]
+    m = re.search(r'\\"outfit\\":\\"([A-Z ]+)\\"', s)
+    if m:
+        e["outfit"] = OUTFITS.get(m.group(1), m.group(1).title())
+    m = re.search(r'\\"age\\":(\d{1,2})', s)
+    if m:
+        e["edad"] = int(m.group(1))
+
+
 def main():
     pagina, salida = sys.argv[1], sys.argv[2]
     hoy = datetime.now(TZ).date().isoformat()
     eventos = [e for e in leer(pagina) if e["fecha"] >= hoy]
     if not eventos:
         sys.exit("No se ha encontrado ningún evento futuro en Scennio: no se toca el JSON.")
+    for e in eventos[:20]:
+        detalle(e)
+        time.sleep(0.5)
     for e in eventos:
         f = datetime.strptime(e["fecha"], "%Y-%m-%d")
         nombre = e["titulo"].split(":", 1)[-1].strip()

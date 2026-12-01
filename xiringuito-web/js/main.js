@@ -48,27 +48,59 @@
     cont.textContent = '';
     if (!eventos.length) { vacia.style.display = 'flex'; return; }
     vacia.style.display = 'none';
-    eventos.slice(0, MAX_EVENTOS).forEach(function (e) {
+    var DSEM = ['DOM', 'LUN', 'MAR', 'MIÉ', 'JUE', 'VIE', 'SÁB'];
+    var MES = ['ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DIC'];
+    var SVG_RELOJ = '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>';
+    var SVG_CAMISETA = '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"></path></svg>';
+    var hoy = hoyMadrid();
+    var limite = new Date(hoy + 'T12:00:00'); limite.setDate(limite.getDate() + 7);
+    eventos.slice(0, MAX_EVENTOS).forEach(function (e, i) {
       var url = enlaceSeguro(e.url);
-      var card = crear('div', 'evento');
-      var top = crear('div', 'evento-top');
+      var f = new Date(e.fecha + 'T12:00:00');
+      var card = crear('article', 'evento');
+
+      var poster = crear('a', 'poster');
+      poster.href = url; poster.target = '_blank'; poster.rel = 'noopener';
+      poster.setAttribute('aria-label', (e.nombre || '') + ', ' + (e.dia || '') + ': ver en Scennio');
       if (/^https:\/\/cdn\.scennio\.com\//.test(e.cartel || '')) {
-        var a0 = crear('a', 'cartel-link');
-        a0.href = url; a0.target = '_blank'; a0.rel = 'noopener';
-        a0.setAttribute('aria-label', 'Cartel de ' + (e.nombre || '') + ', ' + (e.dia || ''));
-        var img = crear('img', 'cartel');
-        img.src = e.cartel; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
-        img.width = 84; img.height = 105;
-        img.onerror = function () { a0.remove(); };
-        a0.appendChild(img);
-        top.appendChild(a0);
+        var img = crear('img');
+        img.src = e.cartel; img.alt = ''; img.loading = i < 3 ? 'eager' : 'lazy'; img.decoding = 'async';
+        img.width = 400; img.height = 500;
+        img.onerror = function () { img.remove(); poster.classList.add('sin-cartel'); };
+        poster.appendChild(img);
+      } else {
+        poster.classList.add('sin-cartel');
       }
-      var txt = crear('div', 'evento-txt');
-      txt.appendChild(crear('span', 'dia', e.dia || e.fecha));
-      txt.appendChild(crear('span', 'nombre', e.nombre || e.titulo));
-      if (horario(e)) txt.appendChild(crear('span', 'hora', horario(e)));
-      top.appendChild(txt);
-      card.appendChild(top);
+      if (f < limite) poster.appendChild(crear('span', 'badge', i === 0 ? 'Próximo tardeo' : 'Esta semana'));
+      card.appendChild(poster);
+
+      var info = crear('div', 'info');
+      var fecha = crear('div', 'fecha');
+      fecha.appendChild(crear('span', 'dsem', DSEM[f.getDay()]));
+      fecha.appendChild(crear('span', 'dnum', String(f.getDate())));
+      fecha.appendChild(crear('span', 'mes', MES[f.getMonth()]));
+      info.appendChild(fecha);
+      var det = crear('div', 'det');
+      det.appendChild(crear('h3', 'nombre', e.nombre || e.titulo));
+      if (horario(e)) {
+        var h = crear('span', 'hora');
+        h.innerHTML = SVG_RELOJ;
+        h.appendChild(document.createTextNode(horario(e)));
+        det.appendChild(h);
+      }
+      var chips = crear('div', 'chips');
+      if (e.edad) chips.appendChild(crear('span', 'chip', '+' + e.edad));
+      if (e.outfit) {
+        var o = crear('span', 'chip');
+        o.innerHTML = SVG_CAMISETA;
+        o.appendChild(document.createTextNode(e.outfit));
+        o.title = 'Vestimenta: ' + e.outfit;
+        chips.appendChild(o);
+      }
+      if (chips.childNodes.length) det.appendChild(chips);
+      info.appendChild(det);
+      card.appendChild(info);
+
       var acc = crear('div', 'acc');
       ['ENTRADAS ↗', 'MESAS VIP ↗'].forEach(function (t) {
         var a = crear('a', 'btn btn-tardeo', t);

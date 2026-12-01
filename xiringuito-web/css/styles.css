@@ -113,15 +113,27 @@ p { margin: 0; }
 .tipos span { display: block; font-size: 13px; color: var(--texto3); margin-top: 4px; }
 .agenda { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .evento { background: var(--gris); border: 1px solid var(--linea); border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 8px; }
-.evento-top { display: flex; gap: 16px; align-items: center; }
-.evento-txt { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-.cartel-link { flex: none; display: block; }
-.evento .cartel { width: 84px; height: 105px; object-fit: cover; border-radius: 12px; background: #222; display: block; }
 .evento .dia { font-weight: 800; font-size: 12px; letter-spacing: 0.16em; color: var(--texto3); text-transform: uppercase; }
 .evento .nombre { font-family: Aboreto, serif; font-size: 27px; line-height: 1.1; text-transform: uppercase; }
 .evento .hora { font-size: 15px; color: var(--texto3); }
 .evento .acc { margin-top: 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .evento .acc .btn { padding: 11px 8px; font-size: 14px; }
+.evento { padding: 0; gap: 0; overflow: hidden; }
+.poster { position: relative; display: block; aspect-ratio: 4 / 5; background: linear-gradient(160deg, #222, #111); overflow: hidden; }
+.poster img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s ease; }
+.poster:hover img { transform: scale(1.04); }
+.poster.sin-cartel { aspect-ratio: 16 / 7; }
+.badge { position: absolute; left: 12px; top: 12px; background: rgba(11, 11, 11, 0.55); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid rgba(244, 241, 236, 0.25); color: var(--crema); border-radius: 999px; padding: 5px 12px; font-size: 12px; font-weight: 700; }
+.evento .info { display: flex; gap: 14px; align-items: flex-start; padding: 16px 16px 0; }
+.fecha { width: 52px; flex: none; display: flex; flex-direction: column; align-items: center; background: rgba(244, 241, 236, 0.07); border-radius: 12px; padding: 8px 0; line-height: 1; }
+.fecha .dsem, .fecha .mes { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; color: var(--texto3); }
+.fecha .dnum { font-size: 22px; font-weight: 800; margin: 4px 0 3px; }
+.evento .det { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+.evento .det .nombre { margin: 0; font-family: Aboreto, serif; font-weight: 400; font-size: 22px; line-height: 1.1; }
+.evento .hora { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--texto3); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { display: inline-flex; align-items: center; gap: 5px; border: 1px solid rgba(244, 241, 236, 0.22); border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 600; color: var(--crema); }
+.evento .acc { margin-top: 0; padding: 16px; }
 .agenda-vacia { display: none; flex-direction: column; align-items: flex-start; gap: 18px; background: var(--gris); border: 1px solid var(--linea); border-radius: 20px; padding: 28px; font-size: 17px; color: var(--texto2); }
 .tardeo-pie { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14px; color: var(--texto4); margin-top: 32px; }
 .tardeo-pie a.rest { color: var(--verde); font-weight: 800; }
@@ -240,10 +252,10 @@ p { margin: 0; }
   .tardeo-cab .xo { width: 280px; }
   .tardeo-cab p { font-size: 15px; }
   .tipos { display: none; }
-  .agenda { grid-template-columns: 1fr; gap: 12px; }
-  .evento { padding: 16px 18px; }
-  .evento .nombre { font-size: 21px; }
-  .evento .cartel { width: 72px; height: 90px; border-radius: 10px; }
+  .agenda { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -18px; padding: 0 18px 8px; scrollbar-width: none; }
+  .agenda::-webkit-scrollbar { display: none; }
+  .evento { flex: 0 0 78%; scroll-snap-align: start; }
+  .evento .det .nombre { font-size: 19px; }
   .neon { padding: 56px 18px; }
   .beach { gap: 24px; }
   .beach > img { aspect-ratio: auto; height: 220px; border-radius: 18px; }
