@@ -1,6 +1,6 @@
 {
   "fuente": "https://www.scennio.com/es/xiringuito-madrid/events",
-  "actualizado": "2026-12-01T10:18+01:00",
+  "actualizado": "2026-12-01T12:41+01:00",
   "proximo": {
     "titulo": "VIERNES: PICANTEO",
     "fecha": "2026-12-04",
@@ -8,6 +8,8 @@
     "hora": "18:00",
     "hora_fin": "02:00",
     "cartel": "https://cdn.scennio.com/media/organizations/f74b5b4c-2271-4b1d-870f-c81cc0339153/images/events/f7eba8a0-6e19-4189-a8a0-fc40f56a49fd.webp?v=1795001572296",
+    "outfit": "Casual",
+    "edad": 18,
     "nombre": "PICANTEO",
     "dia": "viernes 4 dic"
   },
@@ -19,6 +21,8 @@
       "hora": "18:00",
       "hora_fin": "02:00",
       "cartel": "https://cdn.scennio.com/media/organizations/f74b5b4c-2271-4b1d-870f-c81cc0339153/images/events/f7eba8a0-6e19-4189-a8a0-fc40f56a49fd.webp?v=1795001572296",
+      "outfit": "Casual",
+      "edad": 18,
       "nombre": "PICANTEO",
       "dia": "viernes 4 dic"
     },
@@ -28,6 +32,9 @@
       "url": "https://www.scennio.com/es/xiringuito-madrid/events/sabado-gta-vi-edition-2026-12-05-2b41",
       "hora": "18:00",
       "cartel": "https://cdn.scennio.com/media/organizations/f74b5b4c-2271-4b1d-870f-c81cc0339153/images/events/2b41e788-192f-4056-9df8-f846ad67854f.webp?v=1796037333959",
+      "hora_fin": "02:00",
+      "outfit": "Casual",
+      "edad": 18,
       "nombre": "GTA VI Edition",
       "dia": "sábado 5 dic"
     },
@@ -37,6 +44,9 @@
       "url": "https://www.scennio.com/es/xiringuito-madrid/events/domingo-vuelvete-loca-2026-12-06-19ab",
       "hora": "18:00",
       "cartel": "https://cdn.scennio.com/media/organizations/f74b5b4c-2271-4b1d-870f-c81cc0339153/images/events/19ab9dea-1080-4c86-b97e-e9cb8a6f643c.webp?v=1794914927193",
+      "hora_fin": "02:00",
+      "outfit": "Casual",
+      "edad": 18,
       "nombre": "VUELVETE LOCA",
       "dia": "domingo 6 dic"
     },
@@ -46,6 +56,9 @@
       "url": "https://www.scennio.com/es/xiringuito-madrid/events/lunes-picanteo-2026-12-07-345a",
       "hora": "18:00",
       "cartel": "https://cdn.scennio.com/media/organizations/f74b5b4c-2271-4b1d-870f-c81cc0339153/images/events/345ad0e4-80ac-4e4e-af0f-c7be236fe56b.webp?v=1794942386511",
+      "hora_fin": "02:00",
+      "outfit": "Casual",
+      "edad": 18,
       "nombre": "PICANTEO",
       "dia": "lunes 7 dic"
     },
@@ -55,6 +68,9 @@
       "url": "https://www.scennio.com/es/xiringuito-madrid/events/viernes-coqueteo-2026-12-11-a51a",
       "hora": "18:00",
       "cartel": "https://cdn.scennio.com/media/organizations/f74b5b4c-2271-4b1d-870f-c81cc0339153/images/events/a51adbdd-cad5-465a-a5d5-ed6dfc497353.webp?v=1795000746677",
+      "hora_fin": "02:00",
+      "outfit": "Casual",
+      "edad": 18,
       "nombre": "COQUETEO",
       "dia": "viernes 11 dic"
     },
@@ -64,6 +80,9 @@
       "url": "https://www.scennio.com/es/xiringuito-madrid/events/sabado-covakalessa-x-palmar-2026-12-12-d6ae",
       "hora": "18:00",
       "cartel": "https://cdn.scennio.com/media/organizations/f74b5b4c-2271-4b1d-870f-c81cc0339153/images/events/d6ae096c-f9ee-4e88-905d-444e5986db39.webp?v=1794942240954",
+      "hora_fin": "02:00",
+      "outfit": "Casual",
+      "edad": 18,
       "nombre": "COVAKALESSA X PALMAR",
       "dia": "sábado 12 dic"
     },
@@ -73,6 +92,9 @@
       "url": "https://www.scennio.com/es/xiringuito-madrid/events/domingo-by-senx-2026-12-13-816e",
       "hora": "17:00",
       "cartel": "https://cdn.scennio.com/media/organizations/f74b5b4c-2271-4b1d-870f-c81cc0339153/images/events/816e648e-c4ab-45f1-9111-bfc234e3dedc.webp?v=1794939793863",
+      "hora_fin": "23:00",
+      "outfit": "Casual",
+      "edad": 18,
       "nombre": "DOMINGO by Senx",
       "dia": "domingo 13 dic"
     },
@@ -81,7 +103,10 @@
       "fecha": "2026-12-18",
       "url": "https://www.scennio.com/es/xiringuito-madrid/events/viernes-baila-morena-2026-12-18-aa72",
       "hora": "18:00",
-      "cartel": "https://cdn.scennio.com/media/organizations/f74b5b4c-2271-4b1d-870f-c81cc0339153/images/events/aa727847-c984-4803-b35a-ea2ea1ac4d0a.webp?v=1794921097369",
+      "cartel": "https://cdn.scennio.com/media/organizations/f74b5b4c-2271-4b1d-870f-c81cc0339153/images/events/aa727847-c984-4803-b35a-ea2ea1ac4d0a.webp?v=1796124283560",
+      "hora_fin": "02:00",
+      "outfit": "Casual",
+      "edad": 18,
       "nombre": "BAILA MORENA",
       "dia": "viernes 18 dic"
     },
@@ -91,6 +116,9 @@
       "url": "https://www.scennio.com/es/xiringuito-madrid/events/sabado-christmas-2026-12-19-b3d9",
       "hora": "18:00",
       "cartel": "https://cdn.scennio.com/media/organizations/f74b5b4c-2271-4b1d-870f-c81cc0339153/images/events/b3d9be81-1066-4ab8-919a-1d09f00ccce0.webp?v=1794942264099",
+      "hora_fin": "02:00",
+      "outfit": "Casual",
+      "edad": 18,
       "nombre": "Christmas",
       "dia": "sábado 19 dic"
     },
@@ -100,6 +128,9 @@
       "url": "https://www.scennio.com/es/xiringuito-madrid/events/domingo-vuelvete-loca-2026-12-20-f9ae",
       "hora": "17:00",
       "cartel": "https://cdn.scennio.com/media/organizations/f74b5b4c-2271-4b1d-870f-c81cc0339153/images/events/f9ae1505-4e9f-4562-aca7-5491b1336484.webp?v=1794997912998",
+      "hora_fin": "23:00",
+      "outfit": "Casual",
+      "edad": 18,
       "nombre": "VUELVETE LOCA",
       "dia": "domingo 20 dic"
     },
@@ -109,6 +140,9 @@
       "url": "https://www.scennio.com/es/xiringuito-madrid/events/viernes-vuelvete-loca-2026-12-25-55d5",
       "hora": "18:00",
       "cartel": "https://cdn.scennio.com/media/organizations/f74b5b4c-2271-4b1d-870f-c81cc0339153/images/events/55d53086-4f17-4fa7-9d33-fbc53ea2a9b2.webp?v=1794997855225",
+      "hora_fin": "02:00",
+      "outfit": "Casual",
+      "edad": 18,
       "nombre": "VUELVETE LOCA",
       "dia": "viernes 25 dic"
     },
@@ -118,6 +152,9 @@
       "url": "https://www.scennio.com/es/xiringuito-madrid/events/sabado-rowfael-2026-12-26-bc06",
       "hora": "18:00",
       "cartel": "https://cdn.scennio.com/media/organizations/f74b5b4c-2271-4b1d-870f-c81cc0339153/images/events/bc063f10-7765-4baa-bceb-08f9b9e5ae7e.webp?v=1794942118330",
+      "hora_fin": "02:00",
+      "outfit": "Casual",
+      "edad": 18,
       "nombre": "ROWFAEL",
       "dia": "sábado 26 dic"
     },
@@ -127,6 +164,9 @@
       "url": "https://www.scennio.com/es/xiringuito-madrid/events/domingo-2026-12-27-13e8",
       "hora": "17:00",
       "cartel": "https://cdn.scennio.com/media/organizations/f74b5b4c-2271-4b1d-870f-c81cc0339153/images/events/13e868e3-9104-42fe-ac54-19e04ea40689.webp?v=1794939811785",
+      "hora_fin": "23:00",
+      "outfit": "Casual",
+      "edad": 18,
       "nombre": "DOMINGO",
       "dia": "domingo 27 dic"
     }
