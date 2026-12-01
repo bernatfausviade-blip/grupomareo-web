@@ -58,6 +58,7 @@
       var url = enlaceSeguro(e.url);
       var f = new Date(e.fecha + 'T12:00:00');
       var card = crear('article', 'evento');
+      card.id = 'evt-' + i;
 
       var poster = crear('a', 'poster');
       poster.href = url; poster.target = '_blank'; poster.rel = 'noopener';
@@ -111,6 +112,7 @@
       card.appendChild(acc);
       cont.appendChild(card);
     });
+    pintarMovil(eventos, hoy);
     var p = eventos[0];
     var prox = document.getElementById('proximo');
     if (prox) {
@@ -119,6 +121,86 @@
       texto(prox.querySelector('[data-p=nombre]'), p.nombre || p.titulo);
       texto(prox.querySelector('[data-p=cuando]'), (p.dia ? p.dia.charAt(0).toUpperCase() + p.dia.slice(1) : p.fecha) + (horario(p) ? ' · ' + horario(p) : ''));
     }
+  }
+
+  function pintarMovil(eventos, hoy) {
+    var lista = document.getElementById('agenda-movil');
+    var dias = document.getElementById('agenda-dias');
+    if (!lista || !dias) return;
+    lista.textContent = ''; dias.textContent = '';
+    var DS = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+    var MS = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+    var MESES = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
+    var SVG_FLECHA = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg>';
+    function d(s) { return new Date(s + 'T12:00:00'); }
+    // lunes de la semana actual (Madrid)
+    var lunes = d(hoy); lunes.setDate(lunes.getDate() - ((lunes.getDay() + 6) % 7));
+    var lunesSig = new Date(lunes); lunesSig.setDate(lunes.getDate() + 7);
+    var lunesSig2 = new Date(lunes); lunesSig2.setDate(lunes.getDate() + 14);
+    function grupo(f) {
+      if (f < lunesSig) return 'Esta semana';
+      if (f < lunesSig2) return 'Próxima semana';
+      return MESES[f.getMonth()] + (f.getFullYear() !== lunes.getFullYear() ? ' ' + f.getFullYear() : '');
+    }
+    function irA(id) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      var y = el.getBoundingClientRect().top + window.pageYOffset - 140;
+      window.scrollTo({ top: y, behavior: 'smooth' });
+      el.classList.remove('resalta'); void el.offsetWidth; el.classList.add('resalta');
+    }
+    eventos.forEach(function (e, i) {
+      var f = d(e.fecha);
+      var chip = crear('button', 'dia' + (i === 0 ? ' activo' : ''), DS[f.getDay()] + ' ' + f.getDate());
+      chip.type = 'button';
+      chip.addEventListener('click', function () {
+        [].forEach.call(dias.children, function (c) { c.classList.remove('activo'); });
+        chip.classList.add('activo');
+        irA(i === 0 ? 'evt-0' : 'fila-' + i);
+      });
+      dias.appendChild(chip);
+    });
+    var actual = null, cuerpo = null, rango = null, primero = null;
+    eventos.slice(1).forEach(function (e, k) {
+      var i = k + 1, f = d(e.fecha), g = grupo(f);
+      if (g !== actual) {
+        actual = g;
+        var cab = crear('div', 'grupo-cab');
+        cab.appendChild(crear('h3', null, g));
+        rango = crear('span', 'rango');
+        cab.appendChild(rango);
+        lista.appendChild(cab);
+        cuerpo = crear('div', 'grupo');
+        lista.appendChild(cuerpo);
+        primero = f;
+      }
+      rango.textContent = (primero.getMonth() === f.getMonth()
+        ? (primero.getDate() === f.getDate() ? '' : primero.getDate() + '–') + f.getDate() + ' ' + MS[f.getMonth()]
+        : primero.getDate() + ' ' + MS[primero.getMonth()] + ' – ' + f.getDate() + ' ' + MS[f.getMonth()]);
+      var a = crear('a', 'fila');
+      a.id = 'fila-' + i;
+      a.href = enlaceSeguro(e.url); a.target = '_blank'; a.rel = 'noopener';
+      var mini = crear('span', 'mini');
+      if (/^https:\/\/cdn\.scennio\.com\//.test(e.cartel || '')) {
+        var img = crear('img');
+        img.src = e.cartel; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async'; img.width = 72; img.height = 90;
+        img.onerror = function () { img.remove(); };
+        mini.appendChild(img);
+      }
+      a.appendChild(mini);
+      var t = crear('span', 'fila-txt');
+      t.appendChild(crear('span', 'fila-cuando', DS[f.getDay()] + ' ' + f.getDate() + ' ' + MS[f.getMonth()] + (e.hora ? ' · ' + e.hora : '')));
+      t.appendChild(crear('span', 'fila-nombre', e.nombre || e.titulo));
+      var extra = [];
+      if (e.edad) extra.push('+' + e.edad);
+      if (e.outfit) extra.push(e.outfit);
+      if (extra.length) t.appendChild(crear('span', 'fila-extra', extra.join(' · ')));
+      a.appendChild(t);
+      var fl = crear('span', 'fila-flecha'); fl.innerHTML = SVG_FLECHA;
+      a.appendChild(fl);
+      a.setAttribute('aria-label', (e.nombre || '') + ', ' + (e.dia || e.fecha) + (e.hora ? ', ' + e.hora : '') + ': entradas y mesas VIP en Scennio');
+      cuerpo.appendChild(a);
+    });
   }
 
   function cargarAgenda(i) {
