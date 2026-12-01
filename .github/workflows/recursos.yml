@@ -11,19 +11,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          sudo apt-get install -y -qq dnsutils >/dev/null 2>&1 || true
-          for d in elxiringuitomadrid.com www.elxiringuitomadrid.com smtp.grupomareo.com mail.grupomareo.com; do
-            echo "== $d @cdmon: $(dig +short $d @ns1.cdmon.net | tr '\n' ' ')   @8.8.8.8: $(dig +short $d @8.8.8.8 | tr '\n' ' ')"
-          done
-          echo "== MX elxiringuitomadrid.com: $(dig +short MX elxiringuitomadrid.com @ns1.cdmon.net)"
-          echo "== CAA: $(dig +short CAA elxiringuitomadrid.com @8.8.8.8)"
-          echo "== AD flag apex: $(dig +dnssec A elxiringuitomadrid.com @8.8.8.8 | grep -E 'flags:' | head -1)"
-          echo "== 1.1.1.1 apex: $(dig +short elxiringuitomadrid.com @1.1.1.1) www: $(dig +short www.elxiringuitomadrid.com @1.1.1.1 | tr '\n' ' ')"
-          echo "== MX grupomareo.com: $(dig +short MX grupomareo.com @ns1.cdmon.net)"
-          for u in https://elxiringuitomadrid.com/ https://www.elxiringuitomadrid.com/ https://www.elxiringuitomadrid.com/pdf/carta-menu.pdf https://www.elxiringuitomadrid.com/tardeos/; do
-            echo "== $u"; curl -sSI -m 20 "$u" | grep -iE "^HTTP|^location|^server" | tr "\r\n" "  "; echo
-          done
-          echo "== SMTP grupomareo"; timeout 10 openssl s_client -connect smtp.grupomareo.com:465 -servername smtp.grupomareo.com </dev/null 2>/dev/null | grep -E "subject=|^220" | head -3 || true
+          curl -sS -L -m 30 -X POST -H "Content-Type: application/json" \
+            --data '{"nombre":"PRUEBA web (Claude)","email":"bernatfausviade@gmail.com","telefono":"635506775","personas":20,"fecha":"2026-12-19","idea":"Envio de prueba del formulario nuevo de elxiringuitomadrid.com. Se puede borrar.","privacidad":true,"enviado":"1/12/2026 (prueba)","ip":"github-actions"}' \
+            "https://script.google.com/macros/s/AKfycbwdSpu4GkFGFzhbIhDM2ezs3rOA33z-CB1g7aXdQWnAIahs8Gc0O3dRS-d1PqXk77Nq/exec"; echo
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
