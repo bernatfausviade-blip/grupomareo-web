@@ -33,7 +33,7 @@ const TXT = {
   limite: 'Has enviado demasiadas solicitudes. Inténtalo de nuevo más tarde.',
   config: 'El formulario aún no está activo. Escríbenos a ' + CONTACTO + '.',
   envio: 'No se ha podido enviar la solicitud. Inténtalo de nuevo o escríbenos a ' + CONTACTO + '.',
-  ok: '¡Gracias! Hemos recibido tu solicitud y te contestaremos muy pronto.'
+  ok: '¡Gracias! Hemos recibido tu solicitud. Te hemos enviado una copia por email y en un margen de 24-48 horas recibirás respuesta.'
 };
 
 const envios = new Map();
