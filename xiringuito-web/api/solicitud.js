@@ -1,5 +1,5 @@
 // Recibe el formulario de eventos y grupos de elxiringuitomadrid.com y lo envía por email:
-// desde mareo@grupomareo.com a solicitudes@grupomareo.com (servidor de correo de CDmon).
+// desde mareo@grupomareo.com a solicitudes@grupomareo.com (el correo de grupomareo.com está en Google Workspace).
 // Antispam: código de seguridad, campo trampa, tiempo mínimo y límite de envíos por IP.
 'use strict';
 
@@ -95,7 +95,7 @@ module.exports = async (req, res) => {
 
   const puerto = parseInt(process.env.SMTP_PORT || '465', 10);
   const transporte = nodemailer.createTransport({
-    host: process.env.SMTP_HOST || 'smtp.grupomareo.com',
+    host: process.env.SMTP_HOST || 'smtp.gmail.com',
     port: puerto,
     secure: puerto === 465,
     auth: { user: CONFIG.remitente, pass: clave },

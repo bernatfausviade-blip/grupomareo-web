@@ -21,5 +21,5 @@ Vercel descarga este repositorio al construir y ejecuta `bash xiringuito-web/bui
 - Reservas del restaurante: módulo de CoverManager.
 - Tardeo: la agenda se lee de `data/xiringuito-eventos.json` (se actualiza sola cada noche desde Scennio).
 - Formulario de eventos y grupos: se envía desde mareo@grupomareo.com a solicitudes@grupomareo.com.
-  Necesita la variable `SMTP_PASS` (contraseña de mareo@grupomareo.com) en Vercel; sin ella, la web
-  muestra el formulario como fuera de servicio. Opcionales: `SMTP_HOST` (por defecto smtp.grupomareo.com) y `SMTP_PORT` (465).
+  Necesita la variable `SMTP_PASS` en Vercel: una contraseña de aplicación de Google de mareo@grupomareo.com (el correo de grupomareo.com está en Google Workspace); sin ella, la web
+  muestra el formulario como fuera de servicio. Opcionales: `SMTP_HOST` (por defecto smtp.gmail.com) y `SMTP_PORT` (465).
