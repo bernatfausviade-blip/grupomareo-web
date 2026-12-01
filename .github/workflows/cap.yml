@@ -7,8 +7,25 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          UA="Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1"
-          google-chrome --headless=new --no-sandbox --hide-scrollbars --user-agent="$UA" --window-size=390,2600 --virtual-time-budget=15000 --screenshot=movil.png "https://www.scennio.com/es/xiringuito-madrid/events"
-          curl -sL -A "$UA" "https://www.scennio.com/es/xiringuito-madrid/events" -o movil.html
+          npx -y playwright@1.49.0 install chromium >/dev/null 2>&1 || true
+          cat > s.js <<'JS'
+          const { chromium, devices } = require('playwright');
+          (async () => {
+            const b = await chromium.launch();
+            const c = await b.newContext({ ...devices['iPhone 13'] });
+            const p = await c.newPage();
+            await p.goto('https://www.elxiringuitomadrid.com/?v=' + Date.now(), { waitUntil: 'networkidle' });
+            await p.waitForTimeout(3000);
+            await p.evaluate(() => { const b = document.querySelector('.barra'); if (b) b.style.display = 'none'; });
+            const el = await p.$('#tardeo');
+            await el.scrollIntoViewIfNeeded();
+            await p.waitForTimeout(2500);
+            await el.screenshot({ path: 'web-movil.png' });
+            console.log(await p.evaluate(() => [...document.scripts].map(s => s.src).filter(s => s.includes('main')).join() + ' filas=' + document.querySelectorAll('.fila').length));
+            await b.close();
+          })();
+          JS
+          npm i playwright@1.49.0 >/dev/null 2>&1
+          node s.js
           git config user.name bot && git config user.email bot@users.noreply.github.com
-          git add movil.png movil.html && git commit -m captura && git push
+          git add web-movil.png && git commit -m captura && git push
