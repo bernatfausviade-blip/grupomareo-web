@@ -113,6 +113,10 @@ p { margin: 0; }
 .tipos span { display: block; font-size: 13px; color: var(--texto3); margin-top: 4px; }
 .agenda { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .evento { background: var(--gris); border: 1px solid var(--linea); border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 8px; }
+.evento-top { display: flex; gap: 16px; align-items: center; }
+.evento-txt { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.cartel-link { flex: none; display: block; }
+.evento .cartel { width: 84px; height: 105px; object-fit: cover; border-radius: 12px; background: #222; display: block; }
 .evento .dia { font-weight: 800; font-size: 12px; letter-spacing: 0.16em; color: var(--texto3); text-transform: uppercase; }
 .evento .nombre { font-family: Aboreto, serif; font-size: 27px; line-height: 1.1; text-transform: uppercase; }
 .evento .hora { font-size: 15px; color: var(--texto3); }
@@ -239,6 +243,7 @@ p { margin: 0; }
   .agenda { grid-template-columns: 1fr; gap: 12px; }
   .evento { padding: 16px 18px; }
   .evento .nombre { font-size: 21px; }
+  .evento .cartel { width: 72px; height: 90px; border-radius: 10px; }
   .neon { padding: 56px 18px; }
   .beach { gap: 24px; }
   .beach > img { aspect-ratio: auto; height: 220px; border-radius: 18px; }

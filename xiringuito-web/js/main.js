@@ -51,9 +51,24 @@
     eventos.slice(0, MAX_EVENTOS).forEach(function (e) {
       var url = enlaceSeguro(e.url);
       var card = crear('div', 'evento');
-      card.appendChild(crear('span', 'dia', e.dia || e.fecha));
-      card.appendChild(crear('span', 'nombre', e.nombre || e.titulo));
-      if (horario(e)) card.appendChild(crear('span', 'hora', horario(e)));
+      var top = crear('div', 'evento-top');
+      if (/^https:\/\/cdn\.scennio\.com\//.test(e.cartel || '')) {
+        var a0 = crear('a', 'cartel-link');
+        a0.href = url; a0.target = '_blank'; a0.rel = 'noopener';
+        a0.setAttribute('aria-label', 'Cartel de ' + (e.nombre || '') + ', ' + (e.dia || ''));
+        var img = crear('img', 'cartel');
+        img.src = e.cartel; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
+        img.width = 84; img.height = 105;
+        img.onerror = function () { a0.remove(); };
+        a0.appendChild(img);
+        top.appendChild(a0);
+      }
+      var txt = crear('div', 'evento-txt');
+      txt.appendChild(crear('span', 'dia', e.dia || e.fecha));
+      txt.appendChild(crear('span', 'nombre', e.nombre || e.titulo));
+      if (horario(e)) txt.appendChild(crear('span', 'hora', horario(e)));
+      top.appendChild(txt);
+      card.appendChild(top);
       var acc = crear('div', 'acc');
       ['ENTRADAS ↗', 'MESAS VIP ↗'].forEach(function (t) {
         var a = crear('a', 'btn btn-tardeo', t);
