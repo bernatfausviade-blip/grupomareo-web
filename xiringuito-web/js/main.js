@@ -14,6 +14,15 @@
     });
   }
 
+  // ---------- Barra inferior del móvil: oculta mientras se ve la portada (ya tiene los dos botones) ----------
+  var barra = document.querySelector('.barra');
+  var hero = document.getElementById('inicio');
+  if (barra && hero && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      barra.classList.toggle('oculta', es[0].isIntersecting);
+    }, { threshold: 0.25 }).observe(hero);
+  }
+
   // ---------- Agenda de tardeos (se actualiza sola desde Scennio cada noche) ----------
   var AGENDA_URLS = [
     'https://raw.githubusercontent.com/bernatfausviade-blip/grupomareo-web/main/data/xiringuito-eventos.json',
