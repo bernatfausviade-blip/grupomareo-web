@@ -12,3 +12,14 @@ de cada tardeo, y el más próximo en `proximo`. La web de El Xiringuito leerá 
 - Tarea: `.github/workflows/scennio-xiringuito.yml` (se puede lanzar a mano desde la pestaña Actions).
 - Si Scennio no responde o no se encuentra ningún evento, la tarea falla, GitHub avisa por email
   y el archivo anterior se queda como estaba.
+
+## Web de El Xiringuito (elxiringuitomadrid.com)
+
+La carpeta `xiringuito-web/` es la web de El Xiringuito, publicada en Vercel como proyecto propio.
+Vercel descarga este repositorio al construir y ejecuta `bash xiringuito-web/build.sh`.
+
+- Reservas del restaurante: módulo de CoverManager.
+- Tardeo: la agenda se lee de `data/xiringuito-eventos.json` (se actualiza sola cada noche desde Scennio).
+- Formulario de eventos y grupos: se envía desde mareo@grupomareo.com a solicitudes@grupomareo.com.
+  Necesita la variable `SMTP_PASS` (contraseña de mareo@grupomareo.com) en Vercel; sin ella, la web
+  muestra el formulario como fuera de servicio. Opcionales: `SMTP_HOST` (por defecto smtp.grupomareo.com) y `SMTP_PORT` (465).
