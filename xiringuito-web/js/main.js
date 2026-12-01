@@ -156,7 +156,7 @@
       chip.addEventListener('click', function () {
         [].forEach.call(dias.children, function (c) { c.classList.remove('activo'); });
         chip.classList.add('activo');
-        irA(i === 0 ? 'evt-0' : 'fila-' + i);
+        irA(i === 0 ? 'evt-0' : 'evf-' + i);
       });
       dias.appendChild(chip);
     });
@@ -177,10 +177,10 @@
       rango.textContent = (primero.getMonth() === f.getMonth()
         ? (primero.getDate() === f.getDate() ? '' : primero.getDate() + '–') + f.getDate() + ' ' + MS[f.getMonth()]
         : primero.getDate() + ' ' + MS[primero.getMonth()] + ' – ' + f.getDate() + ' ' + MS[f.getMonth()]);
-      var a = crear('a', 'fila');
-      a.id = 'fila-' + i;
+      var a = crear('a', 'evf');
+      a.id = 'evf-' + i;
       a.href = enlaceSeguro(e.url); a.target = '_blank'; a.rel = 'noopener';
-      var mini = crear('span', 'mini');
+      var mini = crear('span', 'evf-mini');
       if (/^https:\/\/cdn\.scennio\.com\//.test(e.cartel || '')) {
         var img = crear('img');
         img.src = e.cartel; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async'; img.width = 72; img.height = 90;
@@ -188,15 +188,15 @@
         mini.appendChild(img);
       }
       a.appendChild(mini);
-      var t = crear('span', 'fila-txt');
-      t.appendChild(crear('span', 'fila-cuando', DS[f.getDay()] + ' ' + f.getDate() + ' ' + MS[f.getMonth()] + (e.hora ? ' · ' + e.hora : '')));
-      t.appendChild(crear('span', 'fila-nombre', e.nombre || e.titulo));
+      var t = crear('span', 'evf-txt');
+      t.appendChild(crear('span', 'evf-cuando', DS[f.getDay()] + ' ' + f.getDate() + ' ' + MS[f.getMonth()] + (e.hora ? ' · ' + e.hora : '')));
+      t.appendChild(crear('span', 'evf-nombre', e.nombre || e.titulo));
       var extra = [];
       if (e.edad) extra.push('+' + e.edad);
       if (e.outfit) extra.push(e.outfit);
-      if (extra.length) t.appendChild(crear('span', 'fila-extra', extra.join(' · ')));
+      if (extra.length) t.appendChild(crear('span', 'evf-extra', extra.join(' · ')));
       a.appendChild(t);
-      var fl = crear('span', 'fila-flecha'); fl.innerHTML = SVG_FLECHA;
+      var fl = crear('span', 'evf-flecha'); fl.innerHTML = SVG_FLECHA;
       a.appendChild(fl);
       a.setAttribute('aria-label', (e.nombre || '') + ', ' + (e.dia || e.fecha) + (e.hora ? ', ' + e.hora : '') + ': entradas y mesas VIP en Scennio');
       cuerpo.appendChild(a);

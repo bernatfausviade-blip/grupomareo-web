@@ -131,7 +131,7 @@ p { margin: 0; }
 .evento .det { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
 .evento .det .nombre { margin: 0; font-family: Aboreto, serif; font-weight: 400; font-size: 22px; line-height: 1.1; }
 .evento .hora { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--texto3); }
-.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.evento .chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .chip { display: inline-flex; align-items: center; gap: 5px; border: 1px solid rgba(244, 241, 236, 0.22); border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 600; color: var(--crema); }
 .evento .acc { margin-top: 0; padding: 16px; }
 .dias, .agenda-movil { display: none; }
@@ -265,15 +265,15 @@ p { margin: 0; }
   .grupo-cab .rango { font-size: 13px; color: var(--texto3); white-space: nowrap; }
   .grupo-cab::after { content: ""; flex: 1; height: 1px; background: var(--linea); align-self: center; }
   .grupo { display: flex; flex-direction: column; gap: 10px; }
-  .fila { display: flex; align-items: center; gap: 14px; padding: 10px 12px 10px 10px; background: var(--gris); border: 1px solid var(--linea); border-radius: 16px; color: inherit; text-decoration: none; }
-  .fila:active { transform: scale(0.99); }
-  .mini { flex: none; width: 72px; height: 90px; border-radius: 10px; overflow: hidden; background: linear-gradient(160deg, #222, #111); }
-  .mini img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .fila-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
-  .fila-cuando { font-size: 13px; color: var(--texto3); }
-  .fila-nombre { font-size: 16px; font-weight: 700; line-height: 1.25; text-transform: uppercase; }
-  .fila-extra { font-size: 12px; color: var(--texto3); }
-  .fila-flecha { flex: none; color: var(--texto3); display: flex; }
+  .evf { display: flex; align-items: center; gap: 14px; padding: 10px 12px 10px 10px; background: var(--gris); border: 1px solid var(--linea); border-radius: 16px; color: inherit; text-decoration: none; }
+  .evf:active { transform: scale(0.99); }
+  .evf-mini { flex: none; width: 72px; height: 90px; border-radius: 10px; overflow: hidden; background: linear-gradient(160deg, #222, #111); }
+  .evf-mini img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .evf-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+  .evf-cuando { font-size: 13px; color: var(--texto3); }
+  .evf-nombre { font-size: 16px; font-weight: 700; line-height: 1.25; text-transform: uppercase; }
+  .evf-extra { font-size: 12px; color: var(--texto3); }
+  .evf-flecha { flex: none; color: var(--texto3); display: flex; }
   .resalta { animation: resalta 1.2s ease; }
   @keyframes resalta { 0%, 40% { border-color: var(--crema); } 100% { border-color: var(--linea); } }
   .evento .det .nombre { font-size: 19px; }
