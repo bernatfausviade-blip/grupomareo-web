@@ -11,11 +11,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          mkdir -p xiringuito/pdf && cd xiringuito/pdf
-          for f in carta-menu menu-del-dia menu-especial ver-alergenos carta-beach eventos; do
-            wget -q -U "Mozilla/5.0" -O "$f.pdf" "https://www.elxiringuitomadrid.com/pdf/$f.pdf" || { echo "falla $f"; rm -f "$f.pdf"; }
+          sudo apt-get install -y -qq dnsutils >/dev/null 2>&1 || true
+          for d in elxiringuitomadrid.com www.elxiringuitomadrid.com smtp.grupomareo.com mail.grupomareo.com; do
+            echo "== $d @cdmon: $(dig +short $d @ns1.cdmon.net | tr '\n' ' ')   @8.8.8.8: $(dig +short $d @8.8.8.8 | tr '\n' ' ')"
           done
-          ls -la; file *.pdf
+          echo "== MX elxiringuitomadrid.com: $(dig +short MX elxiringuitomadrid.com @ns1.cdmon.net)"
+          echo "== MX grupomareo.com: $(dig +short MX grupomareo.com @ns1.cdmon.net)"
+          for u in https://elxiringuitomadrid.com/ https://www.elxiringuitomadrid.com/ https://www.elxiringuitomadrid.com/pdf/carta-menu.pdf https://www.elxiringuitomadrid.com/tardeos/; do
+            echo "== $u"; curl -sS -o /dev/null -m 20 -w "%{http_code} %{redirect_url} server=%header{server}\n" "$u" || true
+          done
+          echo "== SMTP grupomareo"; timeout 10 openssl s_client -connect smtp.grupomareo.com:465 -servername smtp.grupomareo.com </dev/null 2>/dev/null | grep -E "subject=|^220" | head -3 || true
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
