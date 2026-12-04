@@ -7,10 +7,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          : > ga.txt
-          for u in https://www.elxiringuitomadrid.com/ https://www.kapitalhunters.com/ https://www.originalcostarica.com/ https://www.elxiringuitomadrid.com/politica-cookies; do
-            echo "$u -> $(curl -sL --max-time 20 "$u?nc=$RANDOM" | grep -oE 'cookies\.js[^"]*" data-ga="[^"]*"' | head -1)" >> ga.txt
-          done
-          cat ga.txt
+          curl -sL "https://images.pexels.com/photos/1763067/pexels-photo-1763067.jpeg?auto=compress&cs=tinysrgb&w=1200" -o brasavo-eventos.jpg
+          file brasavo-eventos.jpg
           git config user.name bot && git config user.email bot@users.noreply.github.com
-          git add ga.txt && git commit -m ga && git push
+          git add brasavo-eventos.jpg && git commit -m foto && git push
