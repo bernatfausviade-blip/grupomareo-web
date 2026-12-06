@@ -1,0 +1,46 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  "@id": "https://www.elxiringuitomadrid.com/#restaurante",
+  "name": "El Xiringuito Madrid",
+  "url": "https://www.elxiringuitomadrid.com/",
+  "description": "Restaurante de cocina mediterránea a la brasa en el centro comercial X-Madrid (Alcorcón): platos para compartir, carnes, pescados y verduras de temporada, sala interior, terraza y cócteles. Viernes, sábados y domingos, tardeo con DJ, copas y mesas VIP.",
+  "image": "https://www.elxiringuitomadrid.com/img/comedor.jpg",
+  "servesCuisine": ["Mediterránea", "A la brasa"],
+  "email": "solicitudes@grupomareo.com",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "C/ Oslo 53, local 61, planta cero (centro comercial X-Madrid)",
+    "addressLocality": "Alcorcón",
+    "addressRegion": "Madrid",
+    "postalCode": "28922",
+    "addressCountry": "ES"
+  },
+  "containedInPlace": { "@type": "ShoppingCenter", "name": "X-Madrid" },
+  "openingHoursSpecification": [
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday"], "opens": "13:00", "closes": "17:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday"], "opens": "18:00", "closes": "23:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Friday", "Saturday", "Sunday"], "opens": "13:00", "closes": "17:30" }
+  ],
+  "acceptsReservations": "https://www.covermanager.com/reservation/module_restaurant/restaurante-xiringuito/spanish",
+  "hasMenu": "https://www.elxiringuitomadrid.com/pdf/carta-menu.pdf",
+  "potentialAction": {
+    "@type": "ReserveAction",
+    "name": "Reservar mesa en el restaurante",
+    "target": {
+      "@type": "EntryPoint",
+      "urlTemplate": "https://www.covermanager.com/reservation/module_restaurant/restaurante-xiringuito/spanish",
+      "inLanguage": "es"
+    },
+    "result": { "@type": "FoodEstablishmentReservation", "name": "Reserva de mesa" }
+  },
+  "sameAs": [
+    "https://www.instagram.com/xiringuito_madrid/",
+    "https://www.tiktok.com/@xiringuito_xmadrid"
+  ],
+  "parentOrganization": {
+    "@type": "Organization",
+    "name": "Grupo Mareo",
+    "url": "https://www.grupomareo.com/"
+  }
+}
