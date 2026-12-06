@@ -1,0 +1,44 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://www.grupomareo.com/#organizacion",
+  "name": "Grupo Mareo",
+  "url": "https://www.grupomareo.com/",
+  "description": "Grupo de restauración y ocio con dos venues en el centro comercial X-Madrid (Alcorcón, Madrid): Honna Surf Hub y El Xiringuito. Espacios con personalidad propia para comer, celebrar eventos y conectar.",
+  "email": "solicitudes@grupomareo.com",
+  "legalName": "Trust in Hua, S.L.",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "C/ Oslo 53 (centro comercial X-Madrid)",
+    "addressLocality": "Alcorcón",
+    "addressRegion": "Madrid",
+    "postalCode": "28922",
+    "addressCountry": "ES"
+  },
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "eventos, colaboraciones y prensa",
+    "email": "solicitudes@grupomareo.com",
+    "url": "https://www.grupomareo.com/#contacto",
+    "availableLanguage": "es"
+  },
+  "parentOrganization": {
+    "@type": "Organization",
+    "name": "Kapital Hunters",
+    "url": "https://www.kapitalhunters.com/"
+  },
+  "subOrganization": [
+    {
+      "@type": "SportsActivityLocation",
+      "name": "Honna Surf Hub",
+      "url": "https://www.honnasurfhub.com/",
+      "description": "Ola de surf artificial con restaurante, tienda y eventos en X-Madrid (Alcorcón)."
+    },
+    {
+      "@type": "Restaurant",
+      "name": "El Xiringuito Madrid",
+      "url": "https://www.elxiringuitomadrid.com/",
+      "description": "Restaurante de cocina mediterránea a la brasa, coctelería, tardeos y eventos en X-Madrid (Alcorcón)."
+    }
+  ]
+}
