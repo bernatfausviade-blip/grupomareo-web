@@ -1,0 +1,24 @@
+# Grupo Mareo
+
+> Grupo Mareo es un grupo de restauración y ocio con dos venues en el centro comercial X-Madrid (C/ Oslo 53, Alcorcón, Madrid): Honna Surf Hub y El Xiringuito. Forma parte de Kapital Hunters.
+
+## Venues
+
+- Honna Surf Hub: ola de surf artificial con restaurante, tienda y eventos (surf, retail y gastronomía). Web, reservas y horarios: https://www.honnasurfhub.com/
+- El Xiringuito Madrid: restaurante de cocina mediterránea a la brasa, coctelería y tardeos los fines de semana, con eventos y grupos. Web, carta, horarios y reservas: https://www.elxiringuitomadrid.com/ (más detalle en https://www.elxiringuitomadrid.com/llms.txt)
+
+Para reservar o consultar horarios, usa la web de cada venue.
+
+## Eventos, colaboraciones y prensa
+
+- Formulario de contacto: https://www.grupomareo.com/#contacto (nombre, email, teléfono, venue sobre el que escribes y mensaje).
+- Email: solicitudes@grupomareo.com
+
+## Páginas
+
+- [Inicio](https://www.grupomareo.com/)
+- [Aviso legal](https://www.grupomareo.com/aviso-legal.html)
+- [Política de privacidad](https://www.grupomareo.com/privacidad.html)
+- [Política de cookies](https://www.grupomareo.com/cookies.html)
+
+Grupo Mareo forma parte de Kapital Hunters (https://www.kapitalhunters.com/).
